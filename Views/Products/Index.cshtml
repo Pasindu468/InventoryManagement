@@ -1,0 +1,106 @@
+@model IEnumerable<InventoryManagement.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<p>
+    Total products: <strong>@ViewBag.TotalProducts</strong>
+    &nbsp; | &nbsp;
+    Low-stock products: <strong>@ViewBag.LowStockCount</strong>
+</p>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add Product</a>
+</p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="searchTerm"
+               value="@ViewBag.SearchTerm"
+               class="form-control"
+               placeholder="Search by name or code" />
+    </div>
+
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">All categories</option>
+            @foreach (string item in ViewBag.Categories)
+            {
+                if ((string?)ViewBag.SelectedCategory == item)
+                {
+                    <option value="@item" selected>@item</option>
+                }
+                else
+                {
+                    <option value="@item">@item</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3 form-check mt-2">
+        <input type="checkbox"
+               name="lowStockOnly"
+               value="true"
+               class="form-check-input"
+               checked="@(ViewBag.LowStockOnly ? "checked" : null)" />
+        <label class="form-check-label">Show low stock only</label>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Index" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Stock status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Code</td>
+                <td>@product.Category</td>
+                <td>@product.Price.ToString("0.00")</td>
+                <td>@product.Quantity</td>
+                <td>
+                    @if (product.IsLowStock)
+                    {
+                        <span class="text-danger">Low stock</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">In stock</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@product.Id"
+                       class="btn btn-sm btn-primary">Edit</a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@product.Id"
+                       class="btn btn-sm btn-danger">Delete</a>
+
+                    <a asp-action="UpdateStock"
+                       asp-route-id="@product.Id"
+                       class="btn btn-sm btn-secondary">Update stock</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

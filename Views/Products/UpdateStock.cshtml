@@ -1,0 +1,27 @@
+@model InventoryManagement.Models.StockAdjustmentViewModel
+
+@{
+    ViewData["Title"] = "Update Stock";
+}
+
+<h1>Update Stock</h1>
+
+<p>Product: <strong>@Model.ProductName</strong></p>
+
+<form asp-action="UpdateStock" method="post">
+    <input type="hidden" asp-for="ProductId" />
+    <input type="hidden" asp-for="ProductName" />
+
+    <div class="mb-3">
+        <label asp-for="NewQuantity" class="form-label">New quantity</label>
+        <input asp-for="NewQuantity" type="number" min="0" class="form-control" />
+        <span asp-validation-for="NewQuantity" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Quantity</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
